@@ -1,3 +1,9 @@
+# Data provenance
+
+The two SHA-256 values below refer to the source files **before** the public dataset was prepared. All 1,500 rows and the first nine columns of the original trial log were retained in the same order and at the recorded precision. Six constant configuration columns were omitted. The original summary was renamed to `data/summary_original.csv` without changing its contents.
+
+For the checksums of the files in this download, see [SHA256SUMS](SHA256SUMS). The table below documents provenance. It cannot be used to check the reduced trial file directly.
+
 # 来源与处理范围
 
 下列源文件保存在每种方法 500 次的实验资料中。两个文件均与同期返修包内同名文件逐字节一致。

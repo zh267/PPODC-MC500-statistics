@@ -2,6 +2,8 @@
 
 **Prescribed-Performance Relay Guidance with Command–Response Disturbance Compensation**
 
+**Quick start** — Download and extract the ZIP, then open [TABLE6.html](TABLE6.html) in a browser. It shows the full results in English and works offline. To check the numbers independently, follow [Verification](#verification).
+
 This dataset contains all 1,500 recorded trial outcomes for Table 6. Each method has 500 records, including unsuccessful trials. The pair `(method, seed)` identifies each row. Seeds 0–499 occur exactly once for every method.
 
 [Trial outcomes](data/trials.csv) · [Original summary](data/summary_original.csv) · [Recalculated Table 6](data/table6.csv) · [Joint counts](data/cross_table.csv) · [Data guide](data/README.md)
@@ -14,12 +16,29 @@ This dataset contains all 1,500 recorded trial outcomes for Table 6. Each method
 
 ## Verification
 
-From the extracted repository root, run `python3 verify.py` with Python 3.9 or later. The check uses the standard library and reads existing files without modifying them. To regenerate the two derived CSVs, run `python3 verify.py --write`. To check all eight files listed in the manifest on Linux, run `sha256sum -c SHA256SUMS` on an unmodified download.
+Use Python 3.9 or later. Open a terminal in the extracted folder containing `verify.py`. The check uses only the standard library and leaves all files unchanged.
+
+| Platform | Read-only verification |
+| --- | --- |
+| Windows with the Python launcher | `py -3 verify.py --checksums` |
+| macOS or Linux | `python3 verify.py --checksums` |
+
+A successful run reports two PASS lines covering the 1,500 records, the original summary, both derived tables and nine file checksums. The first check recomputes the statistics. The second compares the distributed files byte-for-byte with the SHA-256 manifest. Use the original ZIP for the checksum check because some Git clients convert line endings.
+
+To regenerate the two derived CSVs in a working copy, run `python3 verify.py --write` (Windows, `py -3 verify.py --write`). The trial file and original summary remain unchanged.
+
+## Reading the results
 
 - Envelope satisfaction uses the strict test `max_normalized_error_ratio < 1` **before rounding**. Completion and envelope satisfaction have separate flags and the same denominator. In the Proposed group, 14 trials completed but exceeded the envelope and 2 trials met neither criterion.
 - The mean time and saturation duty are averages of the respective trial-level fields over all 500 rows per method. Time is not restricted to successful trials. The two total duration fields sum durations across individual units within a trial. Overlapping intervals can therefore produce totals longer than the elapsed time. The reported duty uses the recorded percentages directly.
 - The spread of the trial maxima uses the sample standard deviation. Q1, the median and Q3 use linear interpolation. The Wilson intervals apply to task completion.
 - The two derived CSVs have Chinese column headings. In `table6.csv` the columns follow the first 15 fields of [the English-header summary](data/summary_original.csv) in the same order. The four joint outcomes in `cross_table.csv` are explained in the [English data guide](data/README.md).
+
+## Dataset citation
+
+Linjunhao Li, Dongjun Zhang and Hao Zhuge. *Table 6 Monte Carlo trial outcomes and statistical verification for Prescribed-Performance Relay Guidance with Command–Response Disturbance Compensation*. Version 1.0.0 (2026).
+
+The trial data and statistical tables are available under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). When reusing the data, credit the creators, link to the dataset and license, and indicate any changes.
 
 ## Scope and provenance
 
@@ -32,6 +51,8 @@ The included script verifies aggregate statistics from recorded outcomes. The da
 ---
 
 # 表 6 的蒙特卡洛统计资料
+
+解压后双击 [TABLE6.html](TABLE6.html) 即可离线查看英文统计结果。Windows 可在解压目录执行 `py -3 verify.py --checksums`，macOS 或 Linux 可执行 `python3 verify.py --checksums`。核对通过后会显示两行 PASS。
 
 本数据集用于核对《Prescribed-Performance Relay Guidance with Command–Response Disturbance Compensation》所报告的表 6。每种方法有 500 条记录，共 1,500 条。不同方法按相同编号配对，编号范围为 0 至 499。统计范围仅限本轮 500 次版本，不混入早期每种方法 20 次的汇总。
 

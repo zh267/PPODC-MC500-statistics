@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Table 6 | Monte Carlo trial outcomes</title>
+<style>
+* {box-sizing:border-box}
+html {color:#142f41;background:#edf2f3;font:16px/1.48 system-ui,sans-serif}
+body {margin:0}
+main {max-width:1320px;margin:3.5vw auto;padding:clamp(20px,4vw,55px);background:#fff;border-top:5px solid #147069}
+header {border-bottom:1px solid #c9d6db;padding-bottom:1.15em}
+.kicker {color:#09605d;font-size:.77em;font-weight:750;letter-spacing:.16em;text-transform:uppercase}
+h1 {font:normal clamp(1.85rem,3.4vw,3.3rem)/1.08 Georgia,serif;letter-spacing:-.025em;margin:.18em 0}
+h2 {font-size:1.13em;line-height:1.25;margin:0 0 .64em}
+section {margin-top:1.6em;break-inside:avoid}
+p {margin:.6em 0 0;color:#425767}
+header p {font-size:1.02em}
+table {width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:clamp(.82rem,1.07vw,1rem)}
+th,td {text-align:right;border-bottom:1px solid #d3dfe2;padding:.76em .62em;line-height:1.4}
+th:first-child {text-align:left}
+thead th {font-weight:600;vertical-align:bottom;color:#17494c;background:#e9f3f2;border-top:2px solid #147069;font-size:.91em}
+tbody th,td {white-space:nowrap}
+tbody tr:nth-child(2n) {background:#f7f9fa}
+.notes {font-size:.89em}
+footer {margin-top:1.6em;border-top:1px solid #bccfd1;background:#f5f8f9;padding:1.05em 1.2em;font-size:.9em;break-inside:avoid}
+footer p {margin-top:.34em}
+a {color:#075f5b;text-underline-offset:.16em}
+code {font-family:Consolas,monospace;font-size:.96em;color:#153d45;white-space:nowrap}
+a:focus-visible {outline:2px solid #147069}
+@media screen and (max-width:1060px) {
+ main {margin:0 auto;padding:1.4em}
+ table,tbody,tr,td,tbody th {display:block}
+ thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tr {margin-top:1em}
+ tbody th {background:#e9f3f2;color:#17494c;border-top:2px solid #147069}
+ tbody td {display:flex;justify-content:space-between;gap:.8em;align-items:baseline}
+ tbody td::before {content:attr(data-label);text-align:left;font-weight:500;color:#425767;white-space:normal}
+ th,td {padding:.53em}
+ footer {padding:.8em}
+}
+@page {size:A4 landscape;margin:12mm 13mm}
+@media print {
+ html,main {background:#fff;font-size:10pt;color:#142f41}
+ main {margin:0;padding:4mm 0 0;max-width:none}
+ h1 {font-size:25pt}
+ header {padding-bottom:2.5mm}
+ section,footer {margin-top:4mm}
+ table {font-size:9pt}
+ th,td {padding:1.8mm 1.25mm}
+ .notes,footer {font-size:9pt}
+ footer {padding:3mm}
+ a {text-decoration:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="kicker">Table 6 &nbsp; / &nbsp; Statistical summary</div>
+<h1>Monte Carlo trial outcomes</h1>
+<p>1,500 recorded trials across three methods. Each method has 500 trials with the same set of trial identifiers, including unsuccessful trials.</p>
+</header>
+<section>
+<h2 id="results">Outcomes by method</h2>
+<table aria-labelledby="results">
+<thead><tr><th scope="col">Method</th><th scope="col">Trials</th><th scope="col">Completion<br>n (%)</th><th scope="col">Completion<br>95% CI</th><th scope="col">Envelope met<br>n (%)</th><th scope="col">Max. ratio<br>mean ± SD</th><th scope="col">Max. ratio<br>median (Q1–Q3)</th><th scope="col">Mean hit<br>time (s)</th><th scope="col">Mean saturation<br>duty (%)</th></tr></thead>
+<tbody>
+<tr><th scope="row">PN-align</th><td data-label="Trials">500</td><td data-label="Completion n (%)">498 (99.6%)</td><td data-label="Completion 95% CI">98.55–99.89%</td><td data-label="Envelope met n (%)">0 (0.0%)</td><td data-label="Max. ratio mean ± SD">7.932 ± 10.478</td><td data-label="Max. ratio median (Q1–Q3)">7.263 (6.769–7.731)</td><td data-label="Mean hit time (s)">11.916</td><td data-label="Mean saturation duty (%)">2.897%</td></tr>
+<tr><th scope="row">PPC-inversion</th><td data-label="Trials">500</td><td data-label="Completion n (%)">483 (96.6%)</td><td data-label="Completion 95% CI">94.62–97.87%</td><td data-label="Envelope met n (%)">401 (80.2%)</td><td data-label="Max. ratio mean ± SD">7.042 ± 32.484</td><td data-label="Max. ratio median (Q1–Q3)">0.842 (0.790–0.943)</td><td data-label="Mean hit time (s)">11.806</td><td data-label="Mean saturation duty (%)">3.270%</td></tr>
+<tr><th scope="row">Proposed</th><td data-label="Trials">500</td><td data-label="Completion n (%)">498 (99.6%)</td><td data-label="Completion 95% CI">98.55–99.89%</td><td data-label="Envelope met n (%)">484 (96.8%)</td><td data-label="Max. ratio mean ± SD">1.421 ± 11.329</td><td data-label="Max. ratio median (Q1–Q3)">0.673 (0.630–0.739)</td><td data-label="Mean hit time (s)">11.952</td><td data-label="Mean saturation duty (%)">7.388%</td></tr>
+</tbody>
+</table>
+<p class="notes">Both rates use 500 trials per method. The 95% Wilson confidence interval applies to completion. The maximum ratio is each trial’s largest normalized error across the evaluated samples. SD is the sample standard deviation. Q1 and Q3 are the 25th and 75th percentiles. Time and duty are averages of the recorded trial values.</p>
+</section>
+<section>
+<h2 id="counts">Completion and envelope satisfaction</h2>
+<table aria-labelledby="counts">
+<thead><tr><th scope="col">Method</th><th scope="col">Both criteria</th><th scope="col">Completion only</th><th scope="col">Envelope only</th><th scope="col">Neither</th><th scope="col">Total</th></tr></thead>
+<tbody>
+<tr><th scope="row">PN-align</th><td data-label="Both criteria">0</td><td data-label="Completion only">498</td><td data-label="Envelope only">0</td><td data-label="Neither">2</td><td data-label="Total">500</td></tr>
+<tr><th scope="row">PPC-inversion</th><td data-label="Both criteria">401</td><td data-label="Completion only">82</td><td data-label="Envelope only">0</td><td data-label="Neither">17</td><td data-label="Total">500</td></tr>
+<tr><th scope="row">Proposed</th><td data-label="Both criteria">484</td><td data-label="Completion only">14</td><td data-label="Envelope only">0</td><td data-label="Neither">2</td><td data-label="Total">500</td></tr>
+</tbody>
+</table>
+<p class="notes">A trial meets the envelope criterion when its maximum ratio is strictly below 1 before rounding. For Proposed, 484 trials met both criteria and another 14 completed without meeting the envelope criterion. Two trials met neither criterion.</p>
+</section>
+<footer>
+<h2>Verify the statistics offline</h2>
+<p>In the extracted folder, run <code>python3 verify.py</code> on macOS or Linux, or <code>py -3 verify.py</code> on Windows. The script uses the Python 3.9+ standard library. It checks saved outcomes and summary tables. The dataset excludes the simulation engine and time histories.</p>
+<p>Source files &nbsp; <a href="data/trials.csv">data/trials.csv</a> &nbsp;·&nbsp; <a href="data/summary_original.csv">data/summary_original.csv</a> &nbsp;·&nbsp; <a href="data/table6.csv">data/table6.csv</a> &nbsp;·&nbsp; <a href="data/cross_table.csv">data/cross_table.csv</a></p>
+</footer>
+</main>
+</body>
+</html>
