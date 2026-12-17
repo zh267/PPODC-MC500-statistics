@@ -1,3 +1,36 @@
+# Table 6 | Monte Carlo outcomes and statistical verification
+
+**Prescribed-Performance Relay Guidance with Command–Response Disturbance Compensation**
+
+This dataset contains all 1,500 recorded trial outcomes for Table 6. Each method has 500 records, including unsuccessful trials. The pair `(method, seed)` identifies each row. Seeds 0–499 occur exactly once for every method.
+
+[Trial outcomes](data/trials.csv) · [Original summary](data/summary_original.csv) · [Recalculated Table 6](data/table6.csv) · [Joint counts](data/cross_table.csv) · [Data guide](data/README.md)
+
+| Method | Task completion (95% Wilson CI) | Envelope satisfaction | Mean saturation duty |
+| --- | ---: | ---: | ---: |
+| PN-align | 498/500, 99.6% (98.55–99.89%) | 0/500, 0.0% | 2.897% |
+| PPC-inversion | 483/500, 96.6% (94.62–97.87%) | 401/500, 80.2% | 3.270% |
+| Proposed | 498/500, 99.6% (98.55–99.89%) | 484/500, 96.8% | 7.388% |
+
+## Verification
+
+From the extracted repository root, run `python3 verify.py` with Python 3.9 or later. The check uses the standard library and reads existing files without modifying them. To regenerate the two derived CSVs, run `python3 verify.py --write`. To check all eight files listed in the manifest on Linux, run `sha256sum -c SHA256SUMS` on an unmodified download.
+
+- Envelope satisfaction uses the strict test `max_normalized_error_ratio < 1` **before rounding**. Completion and envelope satisfaction have separate flags and the same denominator. In the Proposed group, 14 trials completed but exceeded the envelope and 2 trials met neither criterion.
+- The mean time and saturation duty are averages of the respective trial-level fields over all 500 rows per method. Time is not restricted to successful trials. The two total duration fields sum durations across individual units within a trial. Overlapping intervals can therefore produce totals longer than the elapsed time. The reported duty uses the recorded percentages directly.
+- The spread of the trial maxima uses the sample standard deviation. Q1, the median and Q3 use linear interpolation. The Wilson intervals apply to task completion.
+- The two derived CSVs have Chinese column headings. In `table6.csv` the columns follow the first 15 fields of [the English-header summary](data/summary_original.csv) in the same order. The four joint outcomes in `cross_table.csv` are explained in the [English data guide](data/README.md).
+
+## Scope and provenance
+
+The trial file preserves the first nine fields of the original log, omitting six fixed configuration fields. The original summary is unchanged. [Source file hashes](SOURCE.md) document the input files. [SHA256SUMS](SHA256SUMS) covers the distributed files.
+
+The [original repository](https://github.com/zh267/PPODC) contains the summaries for Tables 3–5 and a historical 20-trial summary. Its software archive ([Zenodo v1](https://doi.org/10.5281/zenodo.23660447)) is separate from this dataset. Table 6 uses the labels recorded in the 500-trial dataset. The two experimental series differ in their comparison methods and evaluation samples. Do not pool their results or infer identical implementations from shared labels.
+
+The included script verifies aggregate statistics from recorded outcomes. The dataset contains neither a simulation engine nor time histories. It cannot establish whether the residual assumptions of Proposition 1 held at every instant.
+
+---
+
 # 表 6 的蒙特卡洛统计资料
 
 本数据集用于核对《Prescribed-Performance Relay Guidance with Command–Response Disturbance Compensation》所报告的表 6。每种方法有 500 条记录，共 1,500 条。不同方法按相同编号配对，编号范围为 0 至 499。统计范围仅限本轮 500 次版本，不混入早期每种方法 20 次的汇总。
@@ -23,7 +56,7 @@
 
 ## 统计口径
 
-每行由方法标签与试验编号唯一确定。任务完成率为任务完成标记的平均值，区间为双侧 95% Wilson 置信区间。样本标准差按自由度 n−1 计算，四分位数采用线性插值。每种方法的平均饱和占比由各次试验提供的占比等权平均得到。平均时间使用原表中逐次提供的时间列。
+每行由方法标签与试验编号唯一确定。任务完成率为任务完成标记的平均值，区间为双侧 95% Wilson 置信区间。样本标准差按自由度 n−1 计算，四分位数采用线性插值。每种方法的平均饱和占比由各次试验提供的占比等权平均得到。平均时间取每组 500 行时间字段的均值，含未完成任务的记录。两列累计时长按试验内各个对象分别统计后求和，重叠时段可重复计入，因此累计值可超过单次试验时长。饱和占比直接使用原表的逐次百分数。
 
 | 字段 | 含义 |
 |---|---|
@@ -39,4 +72,4 @@
 
 ## 适用范围
 
-本资料可从已有逐次记录复算汇总统计，不含仿真程序及逐时间点轨迹。保留原方法标签以便追溯。同名 Proposed 在其他实验表中使用的实现及样本选择规则可能不同。表 6 不能直接与早期确定性实验合并，也无法凭本资料验证连续时间模型的全部假设。
+本资料可从已有逐次记录复算汇总统计，不含仿真程序及逐时间点轨迹。保留原方法标签以便追溯。两组实验的对比方法和评价样本范围有差异，同名 Proposed 也不能作为实现完全一致的证据。表 6 不能直接与早期确定性实验合并，也无法凭本资料验证连续时间模型的全部假设。
